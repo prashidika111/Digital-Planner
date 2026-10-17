@@ -1,4 +1,5 @@
 PROJECT: DIGITAL PLANNER
+STATUS: Ongoing.
 
 Overview:
 
