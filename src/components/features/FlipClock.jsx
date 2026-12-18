@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 
 export default function FlipClock() {
   const [time, setTime] = useState(new Date());
@@ -12,8 +12,8 @@ export default function FlipClock() {
 
   let hours = time.getHours();
   const minutes = String(time.getMinutes()).padStart(2, '0');
-  const ampm = hours >= 12 ? "PM" : "AM";
-  
+  const ampm = hours >= 12 ? 'PM' : 'AM';
+
   hours = hours % 12;
   hours = hours ? hours : 12;
   const hourStr = String(hours).padStart(2, '0');
@@ -40,14 +40,16 @@ function FlipCard({ value, id }) {
   const [flipping, setFlipping] = useState(false);
 
   useEffect(() => {
-    if (value !== prev) {
-      setFlipping(true);
-      const to = setTimeout(() => {
-        setPrev(value);
-        setFlipping(false);
-      }, 600);
-      return () => clearTimeout(to);
-    }
+    if (value === prev) return;
+    const raf = requestAnimationFrame(() => setFlipping(true));
+    const to = setTimeout(() => {
+      setPrev(value);
+      setFlipping(false);
+    }, 600);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(to);
+    };
   }, [value, prev]);
 
   return (
